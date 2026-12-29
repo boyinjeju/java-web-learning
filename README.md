@@ -1,4 +1,4 @@
-# hello-world
+# java-web-learning
 
 Java 25 / Spring Boot 4.2.1 / Gradle 9.9.4 (Groovy DSL)
 
@@ -24,7 +24,7 @@ springdoc-openapi 3.3.1을 사용합니다. 기본적으로 인증 없이 열리
 ```bash
 ./gradlew test
 ./gradlew bootJar
-java -jar build/libs/hello-world-0.0.1-SNAPSHOT.jar
+java -jar build/libs/java-web-learning-0.0.1-SNAPSHOT.jar
 ```
 
 ## 구조
