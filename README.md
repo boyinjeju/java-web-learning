@@ -12,6 +12,13 @@ curl http://localhost:8080/api/v1/example/hello-world
 # Hello, World
 ```
 
+## API 문서
+
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI JSON: http://localhost:8080/v3/api-docs
+
+springdoc-openapi 3.3.1을 사용합니다. 기본적으로 인증 없이 열리므로 운영 환경에서는 `springdoc.api-docs.enabled=false`, `springdoc.swagger-ui.enabled=false`로 끄는 것을 권장합니다.
+
 ## 테스트 / 빌드
 
 ```bash
