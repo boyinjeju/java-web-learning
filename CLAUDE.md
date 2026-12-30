@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy DSL), springdoc-openapi.
+Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy DSL), Spring Security, JPA, PostgreSQL, Flyway, springdoc-openapi.
 
 ## 명령어
 
@@ -17,7 +17,10 @@ Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy 
 ## 구조
 
 - 루트 패키지: `whoami.boyinjeju` (`Application`은 여기에 둔다)
-- HTTP 컨트롤러: `whoami.boyinjeju.ui.<기능>`
+- DDD 계층: `ui.<기능>`, `application.<기능>`, `domain.<애그리거트>`, `infrastructure.<관심사>`
+- 의존 방향: `ui` → `application` → `domain` ← `infrastructure`
+- `domain`은 `ui`, `application`, `infrastructure`를 참조하지 않는다. JPA 어노테이션은 허용한다.
+- 리포지토리 인터페이스는 `domain`, 구현은 `infrastructure`에 둔다.
 - 테스트는 대상 클래스와 같은 패키지에 `*Test`로 둔다.
 
 ## 코드 규칙
@@ -28,6 +31,12 @@ Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy 
 - 입력값이 있는 API는 Bean Validation으로 검증한다 (`spring-boot-starter-validation` 추가 필요).
 - 새 API에는 `@Tag`, `@Operation`을 붙인다.
 - 의존성 버전은 Spring Boot BOM에 맡긴다. BOM에 없는 것만 버전을 명시한다.
+
+## DB
+
+- 로컬 DB: `docker compose up -d` (`DB_PASSWORD` 필요)
+- 스키마 변경은 새 Flyway 마이그레이션으로만 한다. 적용된 파일은 수정하지 않는다.
+- 테스트는 H2(PostgreSQL 모드). PostgreSQL 전용 문법을 쓰면 Testcontainers 전환을 검토한다.
 
 ## Spring Boot 4 주의점
 
