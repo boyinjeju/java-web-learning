@@ -54,6 +54,14 @@ public class Credential {
         this.updatedAt = this.createdAt;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
     public static Credential local(User user, String passwordHash) {
         return new Credential(user, AuthProvider.LOCAL, passwordHash);
     }

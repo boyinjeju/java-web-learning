@@ -34,9 +34,15 @@ Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy 
 
 ## DB
 
-- 로컬 DB: `docker compose up -d` (`DB_PASSWORD` 필요)
+- 로컬 DB: `docker compose up -d` (`DB_PASSWORD` 필요), 실행에는 `JWT_SECRET`도 필요
 - 스키마 변경은 새 Flyway 마이그레이션으로만 한다. 적용된 파일은 수정하지 않는다.
 - 테스트는 H2(PostgreSQL 모드). PostgreSQL 전용 문법을 쓰면 Testcontainers 전환을 검토한다.
+
+## 인증
+
+- 토큰은 `access_token` HttpOnly·Secure 쿠키로만 주고받는다. 응답 본문이나 로그에 남기지 않는다.
+- 쿠키 인증이므로 CSRF 보호를 끄지 않는다. 상태 변경 테스트에는 `.with(csrf())`를 사용한다.
+- 공개 API는 `SecurityConfig`의 `publicEndpoints`에 추가한다.
 
 ## Spring Boot 4 주의점
 
@@ -59,3 +65,9 @@ Boot 3 예제를 그대로 옮기지 않는다.
 - 새 의존성 추가나 API 경로 변경은 먼저 확인받는다.
 - 비밀번호, 토큰, 키는 코드나 설정 파일에 커밋하지 않는다.
 - 실행 방법이나 구조가 바뀌면 `README.md`와 이 파일을 갱신한다.
+
+## 프런트엔드 (`frontend/`)
+
+- Vue 3 + Vite + TypeScript. `<script setup>`을 사용한다.
+- `npm run dev`(개발), `npm run build`(타입 검사 + 빌드)
+- POST 요청은 `src/api.ts`를 사용해 CSRF 헤더를 붙인다.

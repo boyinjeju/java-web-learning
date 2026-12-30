@@ -1,6 +1,7 @@
 package whoami.boyinjeju.ui.auth;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,7 @@ class SignUpApiTest {
 
     private MvcTestResult signUp(String email, String password) {
         return mvc.post().uri("/api/v1/auth/sign-up")
+                .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"email":"%s","password":"%s","name":"tester"}
