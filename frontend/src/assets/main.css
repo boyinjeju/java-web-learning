@@ -7,7 +7,9 @@ body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #
 .menu a.router-link-active { background: #dbeafe; }
 .content { flex: 1; padding: 24px; }
 form { display: grid; gap: 12px; max-width: 320px; }
-label { display: grid; gap: 4px; font-size: 14px; }
+label, .field { display: grid; gap: 4px; font-size: 14px; }
+input[aria-invalid='true'] { border: 1px solid #b91c1c; }
+.language { margin-top: 24px; }
 input, button { padding: 8px; font: inherit; }
 .error { color: #b91c1c; }
 .success { color: #15803d; }

@@ -1,33 +1,44 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { signUp } from '@/api/auth'
+import FormField from '@/components/FormField.vue'
+import { emailRule, nameRule, newPasswordRule } from '@/composables/rules'
+import { useValidation } from '@/composables/useValidation'
 
+const { t } = useI18n()
 const form = reactive({ email: '', password: '', name: '' })
-const message = ref('')
+const { errors, validate } = useValidation(form, {
+  email: emailRule,
+  password: newPasswordRule,
+  name: nameRule,
+})
+const message = ref<{ key: string; status?: number } | null>(null)
 const failed = ref(false)
 const submitting = ref(false)
 
-function errorMessage(status: number): string {
-  if (status === 409) return '이미 사용 중인 이메일입니다.'
-  if (status === 400) return '입력값을 확인해 주세요.'
-  return `가입에 실패했습니다. (${status})`
+function errorKey(status: number): string {
+  if (status === 409) return 'message.duplicateEmail'
+  if (status === 400) return 'message.invalidInput'
+  return 'message.signUpFailed'
 }
 
 async function submit() {
+  message.value = null
+  if (!validate()) return
   submitting.value = true
-  message.value = ''
   try {
     const response = await signUp(form)
     failed.value = !response.ok
     if (response.ok) {
-      message.value = '가입되었습니다.'
+      message.value = { key: 'message.signedUp' }
       Object.assign(form, { email: '', password: '', name: '' })
     } else {
-      message.value = errorMessage(response.status)
+      message.value = { key: errorKey(response.status), status: response.status }
     }
   } catch {
     failed.value = true
-    message.value = '서버에 연결할 수 없습니다.'
+    message.value = { key: 'message.serverUnreachable' }
   } finally {
     submitting.value = false
   }
@@ -35,21 +46,12 @@ async function submit() {
 </script>
 
 <template>
-  <h2>회원 가입</h2>
-  <form @submit.prevent="submit">
-    <label>
-      이메일
-      <input v-model.trim="form.email" type="email" maxlength="254" autocomplete="email" required />
-    </label>
-    <label>
-      비밀번호 (8~64자)
-      <input v-model="form.password" type="password" minlength="8" maxlength="64" autocomplete="new-password" required />
-    </label>
-    <label>
-      이름
-      <input v-model.trim="form.name" maxlength="50" autocomplete="name" required />
-    </label>
-    <button type="submit" :disabled="submitting">{{ submitting ? '처리 중…' : '가입' }}</button>
-    <p v-if="message" role="status" :class="failed ? 'error' : 'success'">{{ message }}</p>
+  <h2>{{ t('menu.signUp') }}</h2>
+  <form novalidate @submit.prevent="submit">
+    <FormField v-model.trim="form.email" :label="t('field.email')" :error="errors.email" type="email" maxlength="254" autocomplete="email" />
+    <FormField v-model="form.password" :label="t('field.passwordHint')" :error="errors.password" type="password" maxlength="64" autocomplete="new-password" />
+    <FormField v-model.trim="form.name" :label="t('field.name')" :error="errors.name" maxlength="50" autocomplete="name" />
+    <button type="submit" :disabled="submitting">{{ t(submitting ? 'button.processing' : 'button.signUp') }}</button>
+    <p v-if="message" role="status" :class="failed ? 'error' : 'success'">{{ t(message.key, { status: message.status }) }}</p>
   </form>
 </template>
