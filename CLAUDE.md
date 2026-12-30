@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+Java 25 / Spring Boot 4.2 기반의 Java 웹 학습 프로젝트. Gradle(Groovy DSL), springdoc-openapi.
+
+## 명령어
+
+```bash
+./gradlew build                                        # 컴파일 + 테스트 + JAR
+./gradlew test                                         # 전체 테스트
+./gradlew test --tests '*HelloWorldControllerTest'     # 단일 테스트 클래스
+./gradlew bootRun                                      # http://localhost:8080
+```
+
+- 시스템 `gradle` 대신 항상 `./gradlew`를 사용한다.
+- Swagger UI: `/swagger-ui.html`, OpenAPI JSON: `/v3/api-docs`
+
+## 구조
+
+- 루트 패키지: `whoami.boyinjeju` (`Application`은 여기에 둔다)
+- HTTP 컨트롤러: `whoami.boyinjeju.ui.<기능>`
+- 테스트는 대상 클래스와 같은 패키지에 `*Test`로 둔다.
+
+## 코드 규칙
+
+- API 경로는 `/api/v1/<기능>/<리소스>` 형식, 소문자 kebab-case.
+- 의존성은 `final` 필드 + 생성자 주입. 필드 `@Autowired`는 테스트에서만 쓴다.
+- 요청/응답 DTO는 `record`를 사용하고, JPA 엔티티를 API에 직접 노출하지 않는다.
+- 입력값이 있는 API는 Bean Validation으로 검증한다 (`spring-boot-starter-validation` 추가 필요).
+- 새 API에는 `@Tag`, `@Operation`을 붙인다.
+- 의존성 버전은 Spring Boot BOM에 맡긴다. BOM에 없는 것만 버전을 명시한다.
+
+## Spring Boot 4 주의점
+
+Boot 3 예제를 그대로 옮기지 않는다.
+
+- 웹 스타터는 `spring-boot-starter-webmvc`, 테스트는 `spring-boot-starter-webmvc-test`
+- `@WebMvcTest`, `@AutoConfigureMockMvc`는 `org.springframework.boot.webmvc.test.autoconfigure` 패키지
+- Jackson 3 기준: 핵심 패키지는 `tools.jackson.*` (어노테이션은 `com.fasterxml.jackson.annotation` 유지)
+
+## 테스트
+
+- 컨트롤러는 `@WebMvcTest` + `MockMvcTester`, 전체 연동이 필요할 때만 `@SpringBootTest`.
+- 검증은 AssertJ를 사용한다.
+
+## 작업 방식
+
+- 동작을 바꾸면 테스트를 함께 추가하거나 수정한다.
+- 작업을 마치기 전에 `./gradlew build`를 실행하고, 실패하거나 실행하지 못했다면 그대로 알린다.
+- 테스트를 삭제하거나 비활성화해서 통과시키지 않는다.
+- 새 의존성 추가나 API 경로 변경은 먼저 확인받는다.
+- 비밀번호, 토큰, 키는 코드나 설정 파일에 커밋하지 않는다.
+- 실행 방법이나 구조가 바뀌면 `README.md`와 이 파일을 갱신한다.
