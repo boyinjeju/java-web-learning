@@ -59,6 +59,7 @@ Boot 3 예제를 그대로 옮기지 않는다.
 
 ## 작업 방식
 
+- 작업 시작 전 `NOTES.md`를 읽고, 끝나면 결정·남은 작업·확인 결과를 갱신한다.
 - 동작을 바꾸면 테스트를 함께 추가하거나 수정한다.
 - 작업을 마치기 전에 `./gradlew build`를 실행하고, 실패하거나 실행하지 못했다면 그대로 알린다.
 - 테스트를 삭제하거나 비활성화해서 통과시키지 않는다.
@@ -70,4 +71,8 @@ Boot 3 예제를 그대로 옮기지 않는다.
 
 - Vue 3 + Vite + TypeScript. `<script setup>`을 사용한다.
 - `npm run dev`(개발), `npm run build`(타입 검사 + 빌드)
-- POST 요청은 `src/api.ts`를 사용해 CSRF 헤더를 붙인다.
+- 구조: `views/<기능>/`(라우트 화면과 해당 기능 전용 컴포넌트), `components/`(여러 기능이 공유하는 UI), `composables/`(`useXxx` 상태·로직), `router/`, `api/`(HTTP 호출), `assets/`
+- 컴포넌트에서 `fetch`를 직접 호출하지 않고 `api/`를 사용한다. POST는 `api/http.ts`로 CSRF 헤더를 붙인다.
+- `src` 기준 import는 `@/` 별칭을 사용한다.
+- 화면 문자열은 하드코딩하지 않고 `i18n/locales/ko.ts`, `en.ts`에 함께 추가한다.
+- 입력 검증은 `composables/useValidation`을 사용하고, 오류는 메시지 키로 관리한다.
