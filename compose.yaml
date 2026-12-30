@@ -3,7 +3,7 @@ services:
     image: postgres:18
     environment:
       POSTGRES_DB: java_web_learning
-      POSTGRES_USER: app
+      POSTGRES_USER: boyinjeju
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
     ports:
       - "127.0.0.1:5432:5432"

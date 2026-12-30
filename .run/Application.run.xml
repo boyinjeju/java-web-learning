@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="DB_PASSWORD" value="1234qwer" />
+      <env name="DB_URL" value="jdbc:postgresql://localhost:5432/boyinjeju-default" />
+      <env name="DB_USERNAME" value="boyinjeju" />
+    </envs>
+    <module name="java-web-learning.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="whoami.boyinjeju.Application" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
