@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { postJson } from '../api'
+import { signUp } from '@/api/auth'
 
 const form = reactive({ email: '', password: '', name: '' })
 const message = ref('')
@@ -17,7 +17,7 @@ async function submit() {
   submitting.value = true
   message.value = ''
   try {
-    const response = await postJson('/api/v1/auth/sign-up', form)
+    const response = await signUp(form)
     failed.value = !response.ok
     if (response.ok) {
       message.value = '가입되었습니다.'

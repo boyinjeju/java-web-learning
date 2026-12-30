@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { postJson } from '../api'
-import { loadUser, userId } from '../auth'
+import { login } from '@/api/auth'
+import { useAuth } from '@/composables/useAuth'
 
+const { userId, loadUser } = useAuth()
 const form = reactive({ email: '', password: '' })
 const error = ref('')
 const submitting = ref(false)
@@ -17,7 +18,7 @@ async function submit() {
   submitting.value = true
   error.value = ''
   try {
-    const response = await postJson('/api/v1/auth/login', form)
+    const response = await login(form)
     if (!response.ok) {
       error.value = errorMessage(response.status)
       return
